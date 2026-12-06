@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Monster Motel" />
+  <meta name="theme-color" content="#140825" />
+  <meta name="description" content="Run a roadside motel that only monsters check into." />
+  <link rel="apple-touch-icon" href="icons/icon-180.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+  <link rel="manifest" href="manifest.json" />
+  <title>Monster Motel</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <header id="hud">
+      <div class="hud-left">
+        <div class="cash-wrap">
+          <span class="cash-label">CASH</span>
+          <span id="cash">$0</span>
+        </div>
+      </div>
+      <div class="hud-center">
+        <div id="stars" class="stars">★ 2.0</div>
+        <div id="daynight" class="daynight">Day</div>
+      </div>
+      <div class="hud-right">
+        <button id="btn-mute" class="icon-btn" type="button" aria-label="Mute">🔊</button>
+        <button id="btn-help" class="icon-btn" type="button" aria-label="How to play">?</button>
+      </div>
+    </header>
+
+    <main id="world">
+      <div id="sky">
+        <div id="stars-bg"></div>
+        <div id="moon"></div>
+        <div id="sun"></div>
+        <div id="neon-sign" aria-hidden="true">
+          <svg viewBox="0 0 320 90" class="sign-svg">
+            <defs>
+              <filter id="glow-pink">
+                <feGaussianBlur stdDeviation="2.2" result="b"/>
+                <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+              <filter id="glow-mint">
+                <feGaussianBlur stdDeviation="2.2" result="b"/>
+                <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+            </defs>
+            <rect x="8" y="8" width="304" height="74" rx="10" fill="#1a0a24" stroke="#3a1630" stroke-width="3"/>
+            <text x="160" y="40" text-anchor="middle" class="sign-title" filter="url(#glow-pink)">MONSTER MOTEL</text>
+            <text x="160" y="68" text-anchor="middle" class="sign-sub" filter="url(#glow-mint)" id="vacancy-text">VACANCY</text>
+          </svg>
+        </div>
+      </div>
+
+      <div id="office">
+        <div class="office-roof"></div>
+        <div class="office-body">
+          <div class="office-window"></div>
+          <div class="office-label">OFFICE</div>
+        </div>
+        <div id="queue-wrap">
+          <div class="queue-title">Waiting</div>
+          <div id="queue"></div>
+        </div>
+      </div>
+
+      <div id="hint" class="hint hidden"></div>
+      <div id="motels"></div>
+    </main>
+
+    <div id="fx"></div>
+
+    <nav id="dock">
+      <button type="button" data-sheet="shop">Shop</button>
+      <button type="button" data-sheet="staff">Staff</button>
+      <button type="button" data-sheet="reviews">Reviews</button>
+      <button type="button" data-sheet="rebuild">Rebuild</button>
+    </nav>
+  </div>
+
+  <div id="sheet" class="sheet hidden" role="dialog" aria-modal="true">
+    <div class="sheet-backdrop" data-close="sheet"></div>
+    <div class="sheet-card">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <h2 id="sheet-title">Shop</h2>
+        <button type="button" class="icon-btn" data-close="sheet" aria-label="Close">✕</button>
+      </div>
+      <div id="sheet-body" class="sheet-body"></div>
+    </div>
+  </div>
+
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card" id="modal-card"></div>
+  </div>
+
+  <div id="title-screen">
+    <div class="title-sky"></div>
+    <div class="title-sign">
+      <div class="title-neon">MONSTER</div>
+      <div class="title-neon mint">MOTEL</div>
+      <div class="title-vacancy">VACANCY</div>
+    </div>
+    <p class="title-tag">A run-down roadside inn<br>for overnight monsters.</p>
+    <button type="button" id="btn-start" class="start-btn">Tap to open</button>
+    <p class="title-ver">v0.1</p>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
